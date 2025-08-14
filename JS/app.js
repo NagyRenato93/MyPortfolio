@@ -27,7 +27,7 @@
         .state('home', { // Home page state
           url: '/',
           parent: 'root',
-          templateUrl: './html/Home.html',
+          templateUrl: './html/home.html',
           controller: 'HomeController'
         })
         .state('education', { // Education page state
@@ -51,6 +51,12 @@
           url: '/about',
           parent: 'root',
           templateUrl: './html/About.html'
+        })
+        .state('worksheet', { // Worksheet page state
+          url: '/worksheet',
+          parent: 'root',
+          templateUrl: './html/worksheet.html',
+          controller: 'WorksheetController'
         });
 
       // Redirect to the home page for any unmatched URLs
@@ -279,16 +285,25 @@
 }])
 
   // Navbar controller for the navigation bar
-  .controller('NavbarController', ['$scope', function($scope) {
+  .controller('NavbarController', ['$scope', '$state', function($scope, $state) {
     $scope.navbarItems = [
-        { name: 'Home', link: 'mh-home' },
-        { name: 'About', link: 'mh-about' },
-        { name: 'Education', link: 'mh-experience' }, // New Education Button
-        { name: 'Skills', link: 'mh-skills' }, // New Skills Button
-        { name: 'Portfolio', link: 'mh-portfolio' },
-        { name: 'Additional Info', link: 'mh-additional-info' },
-        { name: 'Future', link: 'mh-future' }
+        { name: 'Home', link: 'mh-home', type: 'scroll' },
+        { name: 'About', link: 'mh-about', type: 'scroll' },
+        { name: 'Education', link: 'mh-experience', type: 'scroll' }, // New Education Button
+        { name: 'Skills', link: 'mh-skills', type: 'scroll' }, // New Skills Button
+        { name: 'Portfolio', link: 'mh-portfolio', type: 'scroll' },
+        { name: 'Additional Info', link: 'mh-additional-info', type: 'scroll' },
+        { name: 'Future', link: 'mh-future', type: 'scroll' },
+        { name: 'Munkalap', link: 'worksheet', type: 'route' } // New Worksheet Page
     ];
+
+    $scope.navigateTo = function(item) {
+        if (item.type === 'scroll') {
+            $scope.scrollTo(item.link);
+        } else if (item.type === 'route') {
+            $state.go(item.link);
+        }
+    };
 
     $scope.scrollTo = function(sectionId) {
         const element = document.getElementById(sectionId);
@@ -378,5 +393,77 @@
         }
     ];
 }])
+
+  // Worksheet controller for the empty worksheet
+  .controller('WorksheetController', ['$scope', function($scope) {
+    // Data for the worksheet
+    $scope.worksheetData = {
+      title: 'Munkalap / Worksheet',
+      subtitle: 'Itt dolgozhatsz a projektjeiden és ötleteiden / Work on your projects and ideas here',
+      ideas: '',
+      tasks: '',
+      workspace: ''
+    };
+
+    // Save worksheet content to localStorage
+    $scope.saveWorksheet = function() {
+      const worksheetContent = {
+        ideas: $scope.worksheetData.ideas,
+        tasks: $scope.worksheetData.tasks,
+        workspace: $scope.worksheetData.workspace,
+        timestamp: new Date().toISOString()
+      };
+      
+      localStorage.setItem('worksheet-content', JSON.stringify(worksheetContent));
+      alert('Munkalap mentve! / Worksheet saved!');
+    };
+
+    // Clear worksheet content
+    $scope.clearWorksheet = function() {
+      if (confirm('Biztos törölni szeretnéd a tartalmat? / Are you sure you want to clear the content?')) {
+        $scope.worksheetData.ideas = '';
+        $scope.worksheetData.tasks = '';
+        $scope.worksheetData.workspace = '';
+      }
+    };
+
+    // Export worksheet content as text file
+    $scope.exportWorksheet = function() {
+      const content = `MUNKALAP / WORKSHEET
+${new Date().toLocaleDateString('hu-HU')}
+
+ÖTLETEK / IDEAS:
+${$scope.worksheetData.ideas}
+
+FELADATOK / TASKS:
+${$scope.worksheetData.tasks}
+
+MUNKATERÜLET / WORKSPACE:
+${$scope.worksheetData.workspace}`;
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `worksheet-${new Date().getTime()}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    };
+
+    // Load saved content on initialization
+    const savedContent = localStorage.getItem('worksheet-content');
+    if (savedContent) {
+      try {
+        const parsed = JSON.parse(savedContent);
+        $scope.worksheetData.ideas = parsed.ideas || '';
+        $scope.worksheetData.tasks = parsed.tasks || '';
+        $scope.worksheetData.workspace = parsed.workspace || '';
+      } catch (e) {
+        console.log('Could not load saved worksheet content');
+      }
+    }
+  }])
 
 })(angular);

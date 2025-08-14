@@ -1,0 +1,95 @@
+<!-- Empty Worksheet Template -->
+<section class="mh-worksheet" id="mh-worksheet">
+    <div class="container">
+        <div class="row section-separator">
+            <!-- Címsor -->
+            <div class="col-sm-12 text-center">
+                <h3 class="section-title">{{worksheetData.title}}</h3>
+                <p class="text-light">{{worksheetData.subtitle}}</p>
+            </div>
+        </div>
+        
+        <!-- Work Area -->
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="worksheet-area">
+                    <!-- Left Column - Notes/Ideas -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="worksheet-section">
+                                <h4 class="text-white mb-3">
+                                    <i class="fas fa-lightbulb text-warning me-2"></i>
+                                    Ötletek / Ideas
+                                </h4>
+                                <div class="worksheet-content">
+                                    <textarea 
+                                        ng-model="worksheetData.ideas" 
+                                        placeholder="Itt írhatsz jegyzeteket, ötleteket..."
+                                        class="form-control worksheet-textarea"
+                                        rows="8">
+                                    </textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column - Tasks/Todo -->
+                        <div class="col-md-6">
+                            <div class="worksheet-section">
+                                <h4 class="text-white mb-3">
+                                    <i class="fas fa-tasks text-success me-2"></i>
+                                    Feladatok / Tasks
+                                </h4>
+                                <div class="worksheet-content">
+                                    <textarea 
+                                        ng-model="worksheetData.tasks" 
+                                        placeholder="Lista a feladatokról..."
+                                        class="form-control worksheet-textarea"
+                                        rows="8">
+                                    </textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Full Width Section - Main Work Area -->
+                    <div class="row mt-4">
+                        <div class="col-lg-12">
+                            <div class="worksheet-section">
+                                <h4 class="text-white mb-3">
+                                    <i class="fas fa-edit text-info me-2"></i>
+                                    Munkaterület / Workspace
+                                </h4>
+                                <div class="worksheet-content">
+                                    <textarea 
+                                        ng-model="worksheetData.workspace" 
+                                        placeholder="Itt dolgozhatsz a főbb projektjeiden, kódon, vagy bármilyen tartalmon..."
+                                        class="form-control worksheet-textarea"
+                                        rows="12">
+                                    </textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="row mt-4">
+                        <div class="col-lg-12 text-center">
+                            <button class="btn btn-primary me-2" ng-click="saveWorksheet()">
+                                <i class="fas fa-save me-1"></i>
+                                Mentés / Save
+                            </button>
+                            <button class="btn btn-secondary me-2" ng-click="clearWorksheet()">
+                                <i class="fas fa-eraser me-1"></i>
+                                Törlés / Clear
+                            </button>
+                            <button class="btn btn-success" ng-click="exportWorksheet()">
+                                <i class="fas fa-download me-1"></i>
+                                Exportálás / Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
