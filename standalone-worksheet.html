@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munkalap / Worksheet</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header/Navigation */
+        .header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(11, 206, 175, 0.3);
+        }
+
+        .header h1 {
+            color: #0bceaf;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 50px 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .worksheet-container {
+            background: rgba(34, 34, 34, 0.8);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(11, 206, 175, 0.2);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #0bceaf;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .worksheet-section {
+            background: rgba(17, 17, 17, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(11, 206, 175, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .worksheet-section:hover {
+            border-color: rgba(11, 206, 175, 0.4);
+            box-shadow: 0 5px 15px rgba(11, 206, 175, 0.1);
+        }
+
+        .worksheet-section h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(11, 206, 175, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .worksheet-section i {
+            margin-right: 8px;
+        }
+
+        .worksheet-textarea {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(11, 206, 175, 0.3);
+            color: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Josefin Sans', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .worksheet-textarea:focus {
+            outline: none;
+            border-color: #0bceaf;
+            box-shadow: 0 0 10px rgba(11, 206, 175, 0.3);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .worksheet-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-custom {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #0bceaf 0%, #09a085 100%);
+            color: #fff;
+        }
+
+        .btn-primary-custom:hover {
+            background: linear-gradient(135deg, #09a085 0%, #0bceaf 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(11, 206, 175, 0.4);
+        }
+
+        .btn-secondary-custom {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: #fff;
+        }
+
+        .btn-secondary-custom:hover {
+            background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .btn-success-custom {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: #fff;
+        }
+
+        .btn-success-custom:hover {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .status-message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .status-success {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid #28a745;
+            color: #28a745;
+        }
+
+        .status-info {
+            background: rgba(23, 162, 184, 0.2);
+            border: 1px solid #17a2b8;
+            color: #17a2b8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 30px 0;
+            }
+            
+            .worksheet-container {
+                padding: 20px;
+            }
+            
+            .worksheet-section {
+                padding: 15px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .btn-custom {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1><i class="fas fa-clipboard-list me-2"></i>Munkalap</h1>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        <span id="currentDateTime"></span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="worksheet-container">
+                <!-- Title -->
+                <h2 class="section-title">Személyes Munkalap</h2>
+                <p class="section-subtitle">Itt dolgozhatsz a projektjeiden és ötleteiden / Work on your projects and ideas here</p>
+                
+                <!-- Ideas and Tasks Row -->
+                <div class="row">
+                    <!-- Ideas Section -->
+                    <div class="col-md-6">
+                        <div class="worksheet-section">
+                            <h4>
+                                <i class="fas fa-lightbulb text-warning"></i>
+                                Ötletek / Ideas
+                            </h4>
+                            <textarea 
+                                id="ideas" 
+                                class="worksheet-textarea" 
+                                rows="8" 
+                                placeholder="Itt írhatsz jegyzeteket, ötleteket, inspirációkat...
+
+Példa:
+• Új weboldal ötlet
+• Tanulnivalók
+• Kreatív projektek
+• Megoldandó problémák">
+                            </textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Tasks Section -->
+                    <div class="col-md-6">
+                        <div class="worksheet-section">
+                            <h4>
+                                <i class="fas fa-tasks text-success"></i>
+                                Feladatok / Tasks
+                            </h4>
+                            <textarea 
+                                id="tasks" 
+                                class="worksheet-textarea" 
+                                rows="8" 
+                                placeholder="Lista a feladatokról, teendőkről...
+
+Példa:
+□ Befejezni a portfoliót
+□ Új technológia tanulása
+□ Projekt dokumentáció
+□ Tesztelés és hibakeresés">
+                            </textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Workspace -->
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="worksheet-section">
+                            <h4>
+                                <i class="fas fa-edit text-info"></i>
+                                Főmunkaterület / Main Workspace
+                            </h4>
+                            <textarea 
+                                id="workspace" 
+                                class="worksheet-textarea" 
+                                rows="15" 
+                                placeholder="Itt dolgozhatsz a főbb projektjeiden, kódon, vagy bármilyen tartalmon...
+
+Ez lehet:
+• Kódsorok
+• Szöveges tartalom
+• Projekt tervek
+• Jegyzetekk
+• Bármilyen munka amit éppen csinálsz">
+                            </textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button onclick="saveWorksheet()" class="btn btn-custom btn-primary-custom">
+                        <i class="fas fa-save me-1"></i>
+                        Mentés / Save
+                    </button>
+                    <button onclick="clearWorksheet()" class="btn btn-custom btn-secondary-custom">
+                        <i class="fas fa-eraser me-1"></i>
+                        Törlés / Clear
+                    </button>
+                    <button onclick="exportWorksheet()" class="btn btn-custom btn-success-custom">
+                        <i class="fas fa-download me-1"></i>
+                        Exportálás / Export
+                    </button>
+                </div>
+                
+                <!-- Status Message -->
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Update current date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false
+            };
+            document.getElementById('currentDateTime').textContent = 
+                now.toLocaleDateString('hu-HU', options);
+        }
+
+        // Show status message
+        function showMessage(message, type = 'info') {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = `status-message status-${type}`;
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Save worksheet content to localStorage
+        function saveWorksheet() {
+            const worksheetContent = {
+                ideas: document.getElementById('ideas').value,
+                tasks: document.getElementById('tasks').value,
+                workspace: document.getElementById('workspace').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('worksheet-content', JSON.stringify(worksheetContent));
+            showMessage('Munkalap mentve! / Worksheet saved!', 'success');
+        }
+
+        // Clear all worksheet content
+        function clearWorksheet() {
+            if (confirm('Biztos törölni szeretnéd a tartalmat? / Are you sure you want to clear the content?')) {
+                document.getElementById('ideas').value = '';
+                document.getElementById('tasks').value = '';
+                document.getElementById('workspace').value = '';
+                showMessage('Tartalom törölve! / Content cleared!', 'info');
+            }
+        }
+
+        // Export worksheet content as text file
+        function exportWorksheet() {
+            const ideas = document.getElementById('ideas').value;
+            const tasks = document.getElementById('tasks').value;
+            const workspace = document.getElementById('workspace').value;
+            
+            const content = `MUNKALAP / WORKSHEET
+${new Date().toLocaleDateString('hu-HU')} ${new Date().toLocaleTimeString('hu-HU')}
+
+=================================================
+ÖTLETEK / IDEAS:
+=================================================
+${ideas}
+
+=================================================
+FELADATOK / TASKS:
+=================================================
+${tasks}
+
+=================================================
+MUNKATERÜLET / WORKSPACE:
+=================================================
+${workspace}
+
+=================================================
+Létrehozva: ${new Date().toISOString()}
+`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `munkalap-${new Date().getTime()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showMessage('Munkalap exportálva! / Worksheet exported!', 'success');
+        }
+
+        // Load saved content on page load
+        function loadSavedContent() {
+            const savedContent = localStorage.getItem('worksheet-content');
+            if (savedContent) {
+                try {
+                    const parsed = JSON.parse(savedContent);
+                    document.getElementById('ideas').value = parsed.ideas || '';
+                    document.getElementById('tasks').value = parsed.tasks || '';
+                    document.getElementById('workspace').value = parsed.workspace || '';
+                    
+                    const saveDate = new Date(parsed.timestamp);
+                    showMessage(`Korábbi munka betöltve: ${saveDate.toLocaleDateString('hu-HU')} / Previous work loaded`, 'info');
+                } catch (e) {
+                    console.log('Could not load saved worksheet content');
+                }
+            }
+        }
+
+        // Auto-save every 30 seconds
+        function startAutoSave() {
+            setInterval(() => {
+                const ideas = document.getElementById('ideas').value;
+                const tasks = document.getElementById('tasks').value;
+                const workspace = document.getElementById('workspace').value;
+                
+                if (ideas.trim() || tasks.trim() || workspace.trim()) {
+                    saveWorksheet();
+                }
+            }, 30000); // 30 seconds
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDateTime();
+            setInterval(updateDateTime, 60000); // Update every minute
+            loadSavedContent();
+            startAutoSave();
+        });
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+S to save
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                saveWorksheet();
+            }
+            
+            // Ctrl+E to export
+            if (e.ctrlKey && e.key === 'e') {
+                e.preventDefault();
+                exportWorksheet();
+            }
+        });
+    </script>
+</body>
+</html>
